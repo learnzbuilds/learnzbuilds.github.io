@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Free AI + student deals | learnz</title>
-<meta name="description" content="40 free and discounted student deals: Google AI Pro, Notion, Figma, GitHub, Spotify and more. Every link goes straight to the official page.">
+<meta name="description" content="90 free and discounted student deals: Google AI Pro, Notion, Figma, GitHub, Spotify and more. Every link goes straight to the official page.">
 <meta property="og:title" content="Free AI + student deals. Every link.">
-<meta property="og:description" content="40 free and discounted student deals, straight to each official page.">
+<meta property="og:description" content="90 free and discounted student deals, straight to each official page.">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0e0e0e,#f3f3f3);--red:#e4002b;--grey:light-dark(#6b6b6b,#a3a3a3);--soft:light-dark(#f2f2f2,#1b1b1b)}
@@ -29,6 +29,7 @@ a{color:inherit}
 .tag{font-size:12px;font-weight:600;padding:3px 8px;border-radius:3px;border:1.5px solid currentColor;white-space:nowrap}
 .arrow{font-size:22px;font-weight:800}
 h2{font-size:15px;margin:26px 0 10px;color:var(--grey);font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}nav a{font-size:13px;font-weight:600;padding:6px 10px;border:1.5px solid var(--ink);border-radius:99px;text-decoration:none}nav a:hover{background:var(--ink);color:var(--bg)}h2{scroll-margin-top:12px}
 .fine{font-size:13px;color:var(--grey);margin-top:26px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -39,6 +40,7 @@ h2{font-size:15px;margin:26px 0 10px;color:var(--grey);font-weight:600}
   <h1>Free AI + student deals. <span>Every link.</span></h1>
   <p class="lede">Straight to each official page. No follows to unlock, no forms.</p>
 
+  <nav id="nav"></nav>
   <div id="list"></div>
 
   <p class="fine">Checked Dec 20, 2026. Terms are each company's own, so confirm before signing up. Not affiliated with any company listed. More drops: <a href="https://x.com/marlin_moves">@marlin_moves</a></p>
@@ -57,15 +59,51 @@ const L=[
  {n:"JetBrains IDEs",d:"PyCharm, IntelliJ and every other IDE. Renew yearly",t:"Free",u:"https://www.jetbrains.com/academy/student-pack/"},
  {n:"Azure for Students",d:"$100 in cloud credits, no card. Full-time students",t:"Free",u:"https://azure.microsoft.com/en-us/free/students/"},
  {n:"AWS Educate + Student Rewards",d:"Free cloud labs, badges, credits and cert vouchers",t:"Free",u:"https://aws.amazon.com/education/awseducate/"},
- {n:"DataCamp Classrooms",d:"500+ Python, SQL and AI courses free if your professor opens a classroom",t:"Via class",u:"https://www.datacamp.com/universities"},
+ {n:"DataCamp Classrooms",d:"500+ Python, SQL and AI courses free if your professor opens a classroom, or 3 months free via GitHub Student Pack",t:"Via class",u:"https://www.datacamp.com/universities"},
  {n:"Codecademy Pro Student",d:"Career paths + certificates",t:"35%+ off",u:"https://www.codecademy.com/student-center"},
  {n:"Unity Student",d:"Unity Pro editor, premium asset bundle and Odin license for game devs. Renew yearly",t:"Free",u:"https://unity.com/products/unity-student"},
+ {s:"Free via GitHub Student Pack"},
+ {n:"Namecheap .me domain",d:"1 year .me domain + 1 year SSL certificate. Unlock with the GitHub Student Pack",t:"Free",u:"https://education.github.com/pack"},
+ {n:"Name.com domain",d:"A free domain from 25+ extensions. Unlock with the GitHub Student Pack",t:"Free",u:"https://education.github.com/pack"},
+ {n:".TECH domain",d:"One .tech domain free for 1 year. Unlock with the GitHub Student Pack",t:"Free",u:"https://education.github.com/pack"},
+ {n:"Heroku",d:"$13/mo in hosting credits for 24 months. Unlock with the GitHub Student Pack",t:"Free",u:"https://education.github.com/pack"},
+ {n:"1Password",d:"Password manager free for 2 years, dev tools included. Unlock with the GitHub Student Pack",t:"Free",u:"https://education.github.com/pack"},
+ {n:"Frontend Masters",d:"6 months of pro web dev courses. Unlock with the GitHub Student Pack",t:"Free",u:"https://education.github.com/pack"},
+ {n:"Educative",d:"6 months free on 70+ coding and interview courses. Unlock with the GitHub Student Pack",t:"Free",u:"https://education.github.com/pack"},
+ {n:"MongoDB",d:"$50 Atlas credits + a certification worth $150. Unlock with the GitHub Student Pack",t:"Free",u:"https://education.github.com/pack"},
+ {n:"Datadog",d:"Pro account with 10 servers, free for 2 years. Unlock with the GitHub Student Pack",t:"Free",u:"https://education.github.com/pack"},
+ {n:"Boot.dev",d:"3 months of backend coding courses. Unlock with the GitHub Student Pack",t:"Free",u:"https://education.github.com/pack"},
+ {n:"Stripe",d:"$25 in Stripe credits. Unlock with the GitHub Student Pack",t:"Free",u:"https://education.github.com/pack"},
+ {n:"GitHub Codespaces",d:"Pro-level cloud dev environments. Unlock with the GitHub Student Pack",t:"Free",u:"https://education.github.com/pack"},
+ {n:"New Relic",d:"Full monitoring while you're a student ($300/mo value). Unlock with the GitHub Student Pack",t:"Free",u:"https://education.github.com/pack"},
+ {n:"Deepnote",d:"Team plan for data notebooks while you're a student. Unlock with the GitHub Student Pack",t:"Free",u:"https://education.github.com/pack"},
+ {n:"Visual Studio Dev Essentials",d:"Visual Studio, Pluralsight access + Azure credit. Unlock with the GitHub Student Pack",t:"Free",u:"https://education.github.com/pack"},
+ {n:"Scrimba",d:"1 month of Pro interactive coding courses. Unlock with the GitHub Student Pack",t:"Free",u:"https://education.github.com/pack"},
+ {n:"GoRails",d:"Every Ruby on Rails lesson free for 12 months. Unlock with the GitHub Student Pack",t:"Free",u:"https://education.github.com/pack"},
+ {n:"Termius",d:"Pro SSH client while you're a student. Unlock with the GitHub Student Pack",t:"Free",u:"https://education.github.com/pack"},
+ {n:"Sentry",d:"Error tracking with team features for 1 year, renewable. Unlock with the GitHub Student Pack",t:"Free",u:"https://education.github.com/pack"},
+ {n:"BrowserStack",d:"Test on real phones and browsers for 1 year. Unlock with the GitHub Student Pack",t:"Free",u:"https://education.github.com/pack"},
+ {n:"GitKraken",d:"Student plan free for 6 months. Unlock with the GitHub Student Pack",t:"Free",u:"https://education.github.com/pack"},
+ {n:"Tower",d:"6 months of the Pro Git app. Unlock with the GitHub Student Pack",t:"Free",u:"https://education.github.com/pack"},
+ {n:"Appwrite",d:"Education plan free for 6 months ($40/mo value). Unlock with the GitHub Student Pack",t:"Free",u:"https://education.github.com/pack"},
+ {n:"Camber",d:"Student cloud plan with compute hours + storage. Unlock with the GitHub Student Pack",t:"Free",u:"https://education.github.com/pack"},
+ {n:"Arduino Cloud",d:"6 months free + hardware discounts. Unlock with the GitHub Student Pack",t:"Free",u:"https://education.github.com/pack"},
+ {n:"Dashlane",d:"Premium password manager free for 6 months. Unlock with the GitHub Student Pack",t:"Free",u:"https://education.github.com/pack"},
+ {n:"Icons8",d:"3 months of premium icons, photos and illustrations. Unlock with the GitHub Student Pack",t:"Free",u:"https://education.github.com/pack"},
+ {n:"Visme",d:"3 months of the Starter plan for decks and infographics. Unlock with the GitHub Student Pack",t:"Free",u:"https://education.github.com/pack"},
+ {n:"PopSQL",d:"Premium SQL editor free while you're a student. Unlock with the GitHub Student Pack",t:"Free",u:"https://education.github.com/pack"},
+ {n:"Polypane",d:"Developer browser for responsive sites, free for 1 year. Unlock with the GitHub Student Pack",t:"Free",u:"https://education.github.com/pack"},
  {s:"Design + notes"},
  {n:"Notion Plus",d:"Free with school email, no card",t:"Free",u:"https://www.notion.com/product/notion-for-education"},
  {n:"Figma Professional",d:"Includes Figma Make + monthly AI credits",t:"Free",u:"https://www.figma.com/education/higher-education/"},
  {n:"Autodesk",d:"AutoCAD, Fusion, Revit and more. Renew yearly",t:"Free",u:"https://www.autodesk.com/education/home"},
  {n:"Adobe Creative Cloud Pro",d:"Photoshop, Premiere, Acrobat Pro + 20 apps. 7-day free trial first",t:"Up to 71% off",u:"https://www.adobe.com/education/students/creativecloud.html"},
  {n:"Lucidchart + Lucidspark",d:"Diagrams, flowcharts and whiteboards. Sign up with your school email",t:"Free",u:"https://lucid.co/lucidchart/use-cases/education"},
+ {n:"Affinity by Canva",d:"Pro photo editing, vector and layout in one app, free forever",t:"Free",u:"https://www.affinity.studio/"},
+ {n:"Framer",d:"Free Basic plan to host your portfolio site while you're a student",t:"Free",u:"https://www.framer.com/education/students/"},
+ {n:"Sketch",d:"Free Education Workspace for Mac design while you study",t:"Free",u:"https://www.sketch.com/education/"},
+ {n:"DaVinci Resolve",d:"Hollywood-grade video editor, free version",t:"Free",u:"https://www.blackmagicdesign.com/products/davinciresolve"},
+ {n:"Blender",d:"3D modeling, animation and video editing",t:"Free",u:"https://www.blender.org/"},
  {s:"Career + data"},
  {n:"Tableau Desktop Public Edition",d:"Full data viz tool, free to learn with, no renewal",t:"Free",u:"https://www.tableau.com/academic/students"},
  {n:"LinkedIn Learning",d:"Thousands of courses. Many schools pay for it, sign in with your school login",t:"Via school",u:"https://www.linkedin.com/learning/"},
@@ -73,7 +111,23 @@ const L=[
  {n:"Financial Times",d:"Many universities cover FT.com. Sign up with your school email",t:"Via school",u:"https://www.ft.com/"},
  {n:"Bloomberg Market Concepts",d:"The finance resume cert. Free on your school's Bloomberg terminals",t:"Via school",u:"https://www.bloomberg.com/professional/expertise/education/"},
  {n:"IBM SkillsBuild",d:"1,000+ courses in AI, data, cyber and cloud with IBM digital credentials",t:"Free",u:"https://skillsbuild.org/university/students"},
+ {n:"Forage job simulations",d:"300+ free sims from JPMorgan, Goldman, BCG and more for your resume",t:"Free",u:"https://www.theforage.com/simulations"},
+ {n:"Handshake",d:"Internships, jobs and recruiter messages for college students",t:"Free",u:"https://joinhandshake.com/"},
+ {n:"New York Times",d:"Many schools give a free Academic Pass with your school email",t:"Via school",u:"https://www.nytimes.com/passes"},
+ {n:"Postman Student Expert",d:"Free API course + certification badge for LinkedIn",t:"Free",u:"https://www.postman.com/student-program/"},
+ {n:"MLH hackathons",d:"Free student hackathons with prizes, swag and recruiters",t:"Free",u:"https://mlh.io/"},
  {s:"Study + wellness"},
+ {n:"Google Colab",d:"Python notebooks with free GPU time in your browser",t:"Free",u:"https://colab.research.google.com/"},
+ {n:"Kaggle",d:"Free GPU notebooks, datasets and competitions",t:"Free",u:"https://www.kaggle.com/"},
+ {n:"Libby",d:"Free ebooks + audiobooks with a library card",t:"Free",u:"https://libbyapp.com/"},
+ {n:"Hoopla",d:"Free movies, music, ebooks and comics with a library card",t:"Free",u:"https://www.hoopladigital.com/"},
+ {n:"edX",d:"Courses from Harvard, MIT and more, free to audit",t:"Free",u:"https://www.edx.org/"},
+ {n:"MIT OpenCourseWare",d:"Full MIT course materials, lectures and exams",t:"Free",u:"https://ocw.mit.edu/"},
+ {n:"Khan Academy",d:"Free lessons + practice from algebra to finance",t:"Free",u:"https://www.khanacademy.org/"},
+ {n:"Coursera",d:"Thousands of courses free to audit; many schools cover certificates",t:"Free audit",u:"https://www.coursera.org/"},
+ {n:"Zotero",d:"Citation manager that builds your bibliography for you",t:"Free",u:"https://www.zotero.org/"},
+ {n:"Overleaf",d:"LaTeX editor for papers and resumes, many schools give Pro",t:"Free",u:"https://www.overleaf.com/"},
+
  {n:"Wolfram|Alpha Pro",d:"Step-by-step math solutions + photo input at a student rate",t:"Student price",u:"https://www.wolframalpha.com/pro/pricing/students"},
  {n:"Headspace Student",d:"Full meditation + sleep library for $9.99 a year",t:"85% off",u:"https://www.headspace.com/studentplan"},
  {s:"Food, travel + gear"},
@@ -94,7 +148,9 @@ const L=[
  {n:"Apple Music Student + Apple TV",d:"$6.99/mo, Apple TV included. Up to 4 years",t:"Student price",u:"https://www.apple.com/apple-music/"},
  {n:"YouTube Premium Student",d:"No ads + YouTube Music for $8.99/mo vs $15.99",t:"44% off",u:"https://www.youtube.com/premium/student"}
 ];
-document.getElementById('list').innerHTML=L.map(x=>x.s?`<h2>${x.s}</h2>`:`<a class="row${x.top?' top':''}" href="${x.u}"><span class="txt"><b>${x.n}</b><small>${x.d}</small></span><span class="tag">${x.t}</span><span class="arrow">→</span></a>`).join('');
+const id=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+document.getElementById('nav').innerHTML=L.filter(x=>x.s).map(x=>`<a href="#${id(x.s)}">${x.s}</a>`).join('');
+document.getElementById('list').innerHTML=L.map(x=>x.s?`<h2 id="${id(x.s)}">${x.s}</h2>`:`<a class="row${x.top?' top':''}" href="${x.u}"><span class="txt"><b>${x.n}</b><small>${x.d}</small></span><span class="tag">${x.t}</span><span class="arrow">→</span></a>`).join('');
 }
 </script>
 </body>
